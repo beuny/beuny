@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="定制专属 — Beuny">
+  <main class="min-h-screen bg-slate-50 py-16 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-4xl font-bold mb-2">定制专属服饰</h1>
+      <p class="text-gray-500 mb-10">提交您的身材数据，AI 将生成定制效果图与打板数据。</p>
+
+      <form id="customize-form" class="bg-white rounded-2xl shadow-sm p-8 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium mb-2">姓名</label>
+            <input type="text" name="name" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="您的姓名" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-2">邮箱</label>
+            <input type="email" name="email" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="your@email.com" />
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-lg pt-4 border-t">身材数据 (cm)</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {['身高','胸围','腰围','臀围','肩宽','袖长','衣长','裤长'].map(field => (
+            <div>
+              <label class="block text-sm font-medium mb-1">{field}</label>
+              <input type="number" name={field} step="0.1" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="0.0" />
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">选择服饰风格</label>
+          <select name="style" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none">
+            <option value="light">轻服饰系列</option>
+            <option value="comfort">舒适系列</option>
+            <option value="luxury">华美系列</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">特殊要求</label>
+          <textarea name="notes" rows="3" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="颜色偏好、面料要求、其他说明..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-full font-medium transition-all hover:scale-[1.02]">
+          提交定制请求
+        </button>
+      </form>
+
+      <div id="result" class="mt-8 hidden bg-white rounded-2xl shadow-sm p-8">
+        <h3 class="font-semibold text-lg mb-4">提交成功</h3>
+        <p class="text-gray-600">您的定制请求已提交，AI 正在生成效果图与打板数据。请稍候...</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('customize-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const data = Object.fromEntries(new FormData(form));
+      console.log('Customization submitted:', data);
+      document.getElementById('result')?.classList.remove('hidden');
+      form.classList.add('opacity-50', 'pointer-events-none');
+    });
+  </script>
+</Layout>

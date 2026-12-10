@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const designs = [
+  { id: 1, title: '轻纱系列 01', category: '轻服饰', desc: '轻盈如纱，舒适贴身', color: 'from-rose-100 to-pink-200' },
+  { id: 2, title: '华美礼服 02', category: '华美系列', desc: '精致做工， premium 面料', color: 'from-amber-100 to-yellow-200' },
+  { id: 3, title: '日常舒适 03', category: '舒适系列', desc: '日常穿着，自在随性', color: 'from-sky-100 to-blue-200' },
+  { id: 4, title: '轻纱系列 04', category: '轻服饰', desc: 'AI 设计，手工打板', color: 'from-emerald-100 to-green-200' },
+  { id: 5, title: '华美礼服 05', category: '华美系列', desc: '高要求做工， premium 衣料', color: 'from-violet-100 to-purple-200' },
+  { id: 6, title: '日常舒适 06', category: '舒适系列', desc: '轻量设计，舒适体验', color: 'from-orange-100 to-red-200' },
+];
+---
+
+<Layout title="Beuny — 官方旗舰店">
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-rose-500 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative z-10 text-center px-6 max-w-4xl">
+      <h1 class="text-7xl font-bold mb-6 tracking-tight bg-gradient-to-r from-rose-300 via-amber-200 to-rose-300 bg-clip-text text-transparent">
+        Beuny
+      </h1>
+      <p class="text-2xl text-slate-300 mb-4">AI 服饰设计 · 手工打板 · 定制专属</p>
+      <p class="text-lg text-slate-400 mb-10 max-w-2xl mx-auto">
+        通过 AI 生成服饰设计，分解为可执行的打板、裁剪、缝制数据。
+        轻服饰、舒适、华美，高要求做工与 premium 衣料。
+      </p>
+      <div class="flex gap-4 justify-center">
+        <a href="#gallery" class="bg-rose-500 hover:bg-rose-600 text-white px-8 py-3 rounded-full font-medium transition-all hover:scale-105">
+          浏览服饰
+        </a>
+        <a href="#customize" class="border border-white/30 hover:bg-white/10 text-white px-8 py-3 rounded-full font-medium transition-all">
+          定制专属
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-24 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-4">服饰画廊</h2>
+      <p class="text-gray-500 text-center mb-16">AI 设计 · 手工打板数据 · 轻服饰 · 舒适 · 华美</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {designs.map(d => (
+          <div class="group cursor-pointer">
+            <div class={`aspect-[3/4] rounded-2xl bg-gradient-to-br ${d.color} mb-4 overflow-hidden relative`}>
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">
+                [服饰图片 placeholder]
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="bg-white/90 text-gray-900 text-xs px-3 py-1 rounded-full">{d.category}</span>
+              </div>
+            </div>
+            <h3 class="font-semibold text-lg">{d.title}</h3>
+            <p class="text-gray-500 text-sm">{d.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Customize CTA -->
+  <section id="customize" class="py-24 px-6 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-4">定制专属服饰</h2>
+      <p class="text-slate-300 mb-10 text-lg">
+        提交您的身材数据，AI 将生成定制效果图，并导出打板、裁剪、缝制数据。
+      </p>
+      <a href="/customize" class="inline-block bg-rose-500 hover:bg-rose-600 text-white px-10 py-4 rounded-full font-medium text-lg transition-all hover:scale-105">
+        开始定制
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 bg-slate-950 text-slate-400 text-center text-sm">
+    <p>© 2026 Beuny. All rights reserved. | AI 服饰设计 · 手工打板数据 · 版权档案</p>
+  </footer>
+</Layout>
+EOF
+echo "Index page created"
