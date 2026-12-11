@@ -1,0 +1,167 @@
+---
+/**
+ * Header/Navigation Component
+ */
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/#gallery', label: '画廊' },
+  { href: '/customize', label: '定制' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-[var(--z-sticky)] glass border-b border-neutral-200/50 backdrop-blur-md">
+  <nav class="container mx-auto px-6" aria-label="主导航">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 shrink-0" aria-label="Beuny 官方旗舰店">
+        <svg
+          class="w-8 h-8 text-brand-600"
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M16 2L8 8v16l8 6 8-6V8L16 2z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16 8v16"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M8 8l8 6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M24 8l-8 6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span class="font-display font-bold text-xl text-neutral-900 tracking-tight">Beuny</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-8">
+        {navItems.map(item => (
+          <a
+            href={item.href}
+            class={`relative font-medium text-sm transition-colors ${
+              currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+                ? 'text-brand-600'
+                : 'text-neutral-600 hover:text-brand-600'
+            }`}
+            aria-current={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'page' : undefined}
+          >
+            {item.label}
+            {currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? (
+              <span class="absolute bottom-[-6px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-brand-500 rounded-full" aria-hidden="true" />
+            ) : null}
+          </a>
+        ))}
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hidden lg:flex items-center gap-3">
+        <Button variant="ghost" size="sm" href="/#gallery">浏览画廊</Button>
+        <Button variant="primary" size="sm" href="/customize">定制专属</Button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        class="lg:hidden p-2 rounded-lg text-neutral-600 hover:bg-neutral-100 transition-colors"
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-mobile-menu-toggle
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden overflow-hidden max-h-0 transition-all duration-300 ease-out" data-mobile-menu>
+      <div class="py-4 space-y-2 border-t border-neutral-200">
+        {navItems.map(item => (
+          <a
+            href={item.href}
+            class={`block px-4 py-3 rounded-lg font-medium text-sm transition-colors ${
+              currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+                ? 'bg-brand-50 text-brand-600'
+                : 'text-neutral-600 hover:bg-neutral-50 hover:text-brand-600'
+            }`}
+            aria-current={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+        <div class="pt-4 space-y-2">
+          <Button variant="ghost" class="w-full justify-start" href="/#gallery">浏览画廊</Button>
+          <Button variant="primary" class="w-full justify-start" href="/customize">定制专属</Button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.querySelector('[data-mobile-menu-toggle]');
+    const menu = document.querySelector('[data-mobile-menu]');
+
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('max-h-96');
+        menu.classList.toggle('opacity-0');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.innerHTML = isOpen
+          ? '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>'
+          : '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>';
+      });
+
+      // Close menu on link click
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.remove('max-h-96');
+          menu.classList.add('opacity-0');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>';
+        });
+      });
+    }
+
+    // Scroll effect
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 100) {
+        header?.classList.add('shadow-md');
+      } else {
+        header?.classList.remove('shadow-md');
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+  </script>
+</header>
+
+<style is:global>
+  header {
+    transition: box-shadow var(--transition-base);
+  }
+</style>

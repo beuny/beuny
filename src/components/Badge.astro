@@ -1,0 +1,39 @@
+---
+/**
+ * Badge Component
+ * Usage: <Badge variant="brand">轻服饰</Badge>
+ */
+interface Props {
+  variant?: 'light' | 'comfort' | 'luxury' | 'brand' | 'neutral';
+  size?: 'sm' | 'md';
+  class?: string;
+  'data-testid'?: string;
+  children?: any;
+}
+
+const {
+  variant = 'neutral',
+  size = 'md',
+  class: className = '',
+  'data-testid': testId,
+  children,
+  ...attrs
+} = Astro.props;
+
+const classes = [
+  'badge',
+  `badge-${variant}`,
+  size === 'sm' && 'text-[10px] px-2 py-0.5',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<span class={classes} data-testid={testId} {...attrs}>
+  <slot>{children}</slot>
+</span>
+
+<style is:global>
+  /* Badge styles are in design-system.css */
+</style>

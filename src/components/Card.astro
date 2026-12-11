@@ -1,0 +1,63 @@
+---
+/**
+ * Card Component
+ * Usage: <Card variant="default" class="p-6">Content</Card>
+ */
+interface Props {
+  variant?: 'default' | 'elevated' | 'interactive' | 'outlined';
+  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+  href?: string;
+  class?: string;
+  'data-testid'?: string;
+  children?: any;
+}
+
+const {
+  variant = 'default',
+  padding = 'md',
+  href,
+  class: className = '',
+  'data-testid': testId,
+  children,
+  ...attrs
+} = Astro.props;
+
+const paddingClasses = {
+  none: '',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
+  xl: 'p-10',
+};
+
+const variantClasses = {
+  default: 'card',
+  elevated: 'card card-elevated',
+  interactive: 'card card-interactive',
+  outlined: 'card border-2',
+};
+
+const classes = [
+  variantClasses[variant],
+  paddingClasses[padding],
+  href && 'cursor-pointer',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+
+const Tag = href ? 'a' : 'div';
+---
+
+<{Tag}
+  class={classes}
+  href={href}
+  data-testid={testId}
+  {...attrs}
+>
+  <slot>{children}</slot>
+</{Tag}>
+
+<style is:global>
+  /* Card styles are in design-system.css */
+</style>

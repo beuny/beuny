@@ -1,0 +1,95 @@
+---
+/**
+ * Input Component
+ * Usage: <Input name="email" type="email" label="邮箱" placeholder="your@email.com" />
+ */
+interface Props {
+  name: string;
+  type?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url';
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
+  error?: string;
+  hint?: string;
+  class?: string;
+  'data-testid'?: string;
+  autocomplete?: string;
+  min?: string | number;
+  max?: string | number;
+  step?: string | number;
+}
+
+const {
+  name,
+  type = 'text',
+  label,
+  placeholder,
+  value,
+  required = false,
+  disabled = false,
+  readonly = false,
+  error,
+  hint,
+  class: className = '',
+  'data-testid': testId,
+  autocomplete,
+  min,
+  max,
+  step,
+  ...attrs
+} = Astro.props;
+
+const inputId = `input-${name}`;
+const errorId = error ? `${inputId}-error` : undefined;
+const hintId = hint ? `${inputId}-hint` : undefined;
+
+const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="w-full" data-testid={testId}>
+  {label && (
+    <label for={inputId} class="label">
+      {label}
+      {required && <span class="text-brand-500 ml-1" aria-hidden="true">*</span>}
+    </label>
+  )}
+
+  <input
+    id={inputId}
+    name={name}
+    type={type}
+    placeholder={placeholder}
+    value={value}
+    required={required}
+    disabled={disabled}
+    readonly={readonly}
+    autocomplete={autocomplete}
+    min={min}
+    max={max}
+    step={step}
+    class={`input ${error ? 'input-error' : ''} ${className}`}
+    aria-invalid={error ? 'true' : 'false'}
+    aria-describedby={describedBy}
+    aria-required={required}
+    {...attrs}
+  />
+
+  {error && (
+    <p id={errorId} class="mt-1.5 text-sm text-red-600" role="alert">
+      {error}
+    </p>
+  )}
+
+  {hint && !error && (
+    <p id={hintId} class="mt-1.5 text-sm text-neutral-500">
+      {hint}
+    </p>
+  )}
+</div>
+
+<style is:global>
+  /* Input styles are in design-system.css */
+</style>

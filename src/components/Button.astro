@@ -1,0 +1,67 @@
+---
+/**
+ * Button Component
+ * Usage: <Button variant="primary" size="md" href="/link">Label</Button>
+ */
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'brand-outline';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  fullWidth?: boolean;
+  class?: string;
+  'data-testid'?: string;
+  children?: any;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  fullWidth = false,
+  class: className = '',
+  'data-testid': testId,
+  children,
+  ...attrs
+} = Astro.props;
+
+const classes = [
+  'btn',
+  `btn-${variant}`,
+  `btn-${size}`,
+  fullWidth && 'btn-block',
+  disabled && 'opacity-50 pointer-events-none',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a
+    class={classes}
+    href={href}
+    data-testid={testId}
+    {...attrs}
+  >
+    <slot>{children}</slot>
+  </a>
+) : (
+  <button
+    class={classes}
+    type={type}
+    disabled={disabled}
+    aria-disabled={disabled}
+    data-testid={testId}
+    {...attrs}
+  >
+    <slot>{children}</slot>
+  </button>
+)}
+
+<style is:global>
+  /* Button styles are in design-system.css */
+</style>

@@ -1,0 +1,85 @@
+---
+/**
+ * Select Component
+ * Usage: <Select name="style" label="风格" options={[{value: 'light', label: '轻服饰'}]} />
+ */
+interface Props {
+  name: string;
+  label?: string;
+  options: { value: string; label: string; disabled?: boolean }[];
+  value?: string;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  error?: string;
+  hint?: string;
+  class?: string;
+  'data-testid'?: string;
+}
+
+const {
+  name,
+  label,
+  options,
+  value,
+  placeholder = '请选择',
+  required = false,
+  disabled = false,
+  error,
+  hint,
+  class: className = '',
+  'data-testid': testId,
+  ...attrs
+} = Astro.props;
+
+const selectId = `select-${name}`;
+const errorId = error ? `${selectId}-error` : undefined;
+const hintId = hint ? `${selectId}-hint` : undefined;
+
+const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="w-full" data-testid={testId}>
+  {label && (
+    <label for={selectId} class="label">
+      {label}
+      {required && <span class="text-brand-500 ml-1" aria-hidden="true">*</span>}
+    </label>
+  )}
+
+  <select
+    id={selectId}
+    name={name}
+    value={value}
+    required={required}
+    disabled={disabled}
+    class={`select ${error ? 'input-error' : ''} ${className}`}
+    aria-invalid={error ? 'true' : 'false'}
+    aria-describedby={describedBy}
+    aria-required={required}
+    {...attrs}
+  >
+    {placeholder && (
+      <option value="" disabled selected hidden>{placeholder}</option>
+    )}
+    {options.map(opt => (
+      <option value={opt.value} disabled={opt.disabled}>{opt.label}</option>
+    ))}
+  </select>
+
+  {error && (
+    <p id={errorId} class="mt-1.5 text-sm text-red-600" role="alert">
+      {error}
+    </p>
+  )}
+
+  {hint && !error && (
+    <p id={hintId} class="mt-1.5 text-sm text-neutral-500">
+      {hint}
+    </p>
+  )}
+</div>
+
+<style is:global>
+  /* Select styles are in design-system.css */
+</style>
