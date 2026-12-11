@@ -6,4 +6,13 @@ export default defineConfig({
   site: 'https://beuny.online',
   integrations: [tailwind(), react()],
   output: 'static',
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: 'modern-compiler',
+        },
+      },
+    },
+  },
 });
