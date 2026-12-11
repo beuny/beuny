@@ -6,6 +6,4 @@ export default defineConfig({
   site: 'https://beuny.online',
   integrations: [tailwind(), react()],
   output: 'static',
-  // Ensure static HTML generation
-  trailingSlash: 'always',
 });
