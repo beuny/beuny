@@ -1,13 +1,10 @@
 // Beuny 旗舰店 - 订单 API
 // Cloudflare Pages Functions
 
-import type { D1Database, R2Bucket } from '@cloudflare/workers-types';
+import type { D1Database } from '@cloudflare/workers-types';
 
 export interface Env {
   DB: D1Database;
-  R2_IMAGES: R2Bucket;
-  R2_MODELS: R2Bucket;
-  R2_PATTERNS: R2Bucket;
   SITE_URL: string;
 }
 

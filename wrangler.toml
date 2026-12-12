@@ -2,22 +2,6 @@ name = "beuny-website"
 compatibility_date = "2026-12-12"
 pages_build_output_dir = "dist"
 
-# R2 Buckets
-[[r2_buckets]]
-binding = "R2_IMAGES"
-bucket_name = "beuny-images"
-preview_bucket_name = "beuny-images-preview"
-
-[[r2_buckets]]
-binding = "R2_MODELS"
-bucket_name = "beuny-3d-models"
-preview_bucket_name = "beuny-3d-models-preview"
-
-[[r2_buckets]]
-binding = "R2_PATTERNS"
-bucket_name = "beuny-patterns"
-preview_bucket_name = "beuny-patterns-preview"
-
 # D1 Database
 [[d1_databases]]
 binding = "DB"

@@ -1,11 +1,11 @@
 // Beuny 旗舰店 - 设计稿 API
 // Cloudflare Pages Functions
 
-import type { D1Database, R2Bucket } from '@cloudflare/workers-types';
+import type { D1Database } from '@cloudflare/workers-types';
 
 export interface Env {
   DB: D1Database;
-  R2_IMAGES: R2Bucket;
+  R2_IMAGES?: any; // Optional, for when R2 is configured
 }
 
 function corsHeaders() {
@@ -49,36 +49,29 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 }
 
-// 创建设计稿（设计师上传）
+// 创建设计稿（设计师上传 - 暂存 image_url 字段，R2 就绪后可启用上传）
 export async function onRequestPost(context: { request: Request; env: Env }) {
   try {
-    const formData = await context.request.formData();
-    const orderId = formData.get('orderId') as string;
-    const version = parseInt(formData.get('version') as string || '1');
-    const prompt = formData.get('prompt') as string | null;
-    const file = formData.get('image') as File | null;
+    const body = await context.request.json() as {
+      orderId: string;
+      version: number;
+      imageUrl: string; // 临时使用外部 URL，R2 就绪后替换为上传逻辑
+      prompt?: string;
+    };
     
-    if (!orderId || !file) {
-      return errorResponse('缺少 orderId 或图片文件');
+    if (!body.orderId || !body.imageUrl) {
+      return errorResponse('缺少 orderId 或 imageUrl');
     }
     
     const env = context.env;
     const designId = crypto.randomUUID();
-    const objectKey = `designs/${orderId}/${designId}.${file.type.split('/')[1] || 'png'}`;
-    
-    // 上传到 R2
-    await env.R2_IMAGES.put(objectKey, file.stream(), {
-      httpMetadata: { contentType: file.type },
-    });
-    
-    const imageUrl = `${env.R2_IMAGES.publicUrl || 'https://beuny.online'}/${objectKey}`;
     
     await env.DB.prepare(`
       INSERT INTO design_drafts (id, order_id, version, image_url, prompt, is_confirmed)
       VALUES (?, ?, ?, ?, ?, FALSE)
-    `).bind(designId, orderId, version, imageUrl, prompt).run();
+    `).bind(designId, body.orderId, body.version, body.imageUrl, body.prompt || null).run();
     
-    return jsonResponse({ success: true, data: { id: designId, imageUrl, version } });
+    return jsonResponse({ success: true, data: { id: designId, imageUrl: body.imageUrl, version: body.version } });
   } catch (e) {
     console.error('Create design error:', e);
     return errorResponse('服务器错误', 500);
