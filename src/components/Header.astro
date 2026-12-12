@@ -1,167 +1,216 @@
 ---
-/**
- * Header/Navigation Component
- */
-interface Props {
-  currentPath?: string;
-}
-
-const { currentPath = '/' } = Astro.props;
-
-const navItems = [
-  { href: '/', label: '首页' },
-  { href: '/#gallery', label: '画廊' },
-  { href: '/customize', label: '定制' },
-];
 ---
+<header class="header" role="banner">
+  <div class="container header__inner">
+    <a href="/" class="header__logo" aria-label="Beuny 官方旗舰店 - 首页">
+      <img src="/logo.svg" alt="" width="120" height="36" class="header__logo-img" aria-hidden="true" />
+    </a>
 
-<header class="fixed top-0 left-0 right-0 z-[var(--z-sticky)] glass border-b border-neutral-200/50 backdrop-blur-md">
-  <nav class="container mx-auto px-6" aria-label="主导航">
-    <div class="flex items-center justify-between h-16 lg:h-20">
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 shrink-0" aria-label="Beuny 官方旗舰店">
-        <svg
-          class="w-8 h-8 text-brand-600"
-          viewBox="0 0 32 32"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M16 2L8 8v16l8 6 8-6V8L16 2z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M16 8v16"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-          <path
-            d="M8 8l8 6"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-          <path
-            d="M24 8l-8 6"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-        </svg>
-        <span class="font-display font-bold text-xl text-neutral-900 tracking-tight">Beuny</span>
-      </a>
+    <nav class="header__nav" aria-label="主导航">
+      <a href="#gallery" class="header__link">服饰画廊</a>
+      <a href="#process" class="header__link">工艺流程</a>
+      <a href="#series" class="header__link">系列介绍</a>
+      <a href="/customize" class="header__cta btn btn--primary btn--sm">定制专属</a>
+    </nav>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden lg:flex items-center gap-8">
-        {navItems.map(item => (
-          <a
-            href={item.href}
-            class={`relative font-medium text-sm transition-colors ${
-              currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
-                ? 'text-brand-600'
-                : 'text-neutral-600 hover:text-brand-600'
-            }`}
-            aria-current={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'page' : undefined}
-          >
-            {item.label}
-            {currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? (
-              <span class="absolute bottom-[-6px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-brand-500 rounded-full" aria-hidden="true" />
-            ) : null}
-          </a>
-        ))}
-      </div>
+    <button class="header__mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单" type="button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
 
-      <!-- CTA Buttons -->
-      <div class="hidden lg:flex items-center gap-3">
-        <Button variant="ghost" size="sm" href="/#gallery">浏览画廊</Button>
-        <Button variant="primary" size="sm" href="/customize">定制专属</Button>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button
-        class="lg:hidden p-2 rounded-lg text-neutral-600 hover:bg-neutral-100 transition-colors"
-        aria-label="打开菜单"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        data-mobile-menu-toggle
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="lg:hidden overflow-hidden max-h-0 transition-all duration-300 ease-out" data-mobile-menu>
-      <div class="py-4 space-y-2 border-t border-neutral-200">
-        {navItems.map(item => (
-          <a
-            href={item.href}
-            class={`block px-4 py-3 rounded-lg font-medium text-sm transition-colors ${
-              currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
-                ? 'bg-brand-50 text-brand-600'
-                : 'text-neutral-600 hover:bg-neutral-50 hover:text-brand-600'
-            }`}
-            aria-current={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'page' : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
-        <div class="pt-4 space-y-2">
-          <Button variant="ghost" class="w-full justify-start" href="/#gallery">浏览画廊</Button>
-          <Button variant="primary" class="w-full justify-start" href="/customize">定制专属</Button>
-        </div>
-      </div>
-    </div>
+  <nav id="mobile-menu" class="header__mobile-menu" aria-label="移动端菜单" hidden>
+    <a href="#gallery" class="header__mobile-link">服饰画廊</a>
+    <a href="#process" class="header__mobile-link">工艺流程</a>
+    <a href="#series" class="header__mobile-link">系列介绍</a>
+    <a href="/customize" class="header__mobile-cta btn btn--primary btn--full">定制专属</a>
   </nav>
-
-  <script>
-    // Mobile menu toggle
-    const toggle = document.querySelector('[data-mobile-menu-toggle]');
-    const menu = document.querySelector('[data-mobile-menu]');
-
-    if (toggle && menu) {
-      toggle.addEventListener('click', () => {
-        const isOpen = menu.classList.toggle('max-h-96');
-        menu.classList.toggle('opacity-0');
-        toggle.setAttribute('aria-expanded', String(isOpen));
-        toggle.innerHTML = isOpen
-          ? '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>'
-          : '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>';
-      });
-
-      // Close menu on link click
-      menu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          menu.classList.remove('max-h-96');
-          menu.classList.add('opacity-0');
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>';
-        });
-      });
-    }
-
-    // Scroll effect
-    let lastScroll = 0;
-    const header = document.querySelector('header');
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.scrollY;
-      if (currentScroll > 100) {
-        header?.classList.add('shadow-md');
-      } else {
-        header?.classList.remove('shadow-md');
-      }
-      lastScroll = currentScroll;
-    }, { passive: true });
-  </script>
 </header>
 
+<script is:inline>
+  const toggle = document.querySelector('.header__mobile-toggle');
+  const menu = document.querySelector('.header__mobile-menu');
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      menu.hidden = expanded;
+      document.body.style.overflow = expanded ? '' : 'hidden';
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.hidden = true;
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  // Scroll effect
+  const header = document.querySelector('.header');
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    if (currentScroll > 20) {
+      header.classList.add('header--scrolled');
+    } else {
+      header.classList.remove('header--scrolled');
+    }
+    lastScroll = currentScroll;
+  }, { passive: true });
+</script>
+
 <style is:global>
-  header {
-    transition: box-shadow var(--transition-base);
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-sticky);
+    background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--color-border);
+    transition: all var(--duration-normal) var(--ease-out);
+  }
+
+  .header--scrolled {
+    background-color: color-mix(in srgb, var(--color-bg) 98%, transparent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: var(--space-6);
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--color-text);
+    flex-shrink: 0;
+  }
+
+  .header__logo-img {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+
+  .header__logo-text {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .header__nav {
+    display: none;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .header__nav { display: flex; }
+  }
+
+  .header__link {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+    position: relative;
+  }
+
+  .header__link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    border-radius: 1px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-normal) var(--ease-out);
+  }
+
+  .header__link:hover {
+    color: var(--color-text);
+  }
+
+  .header__link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .header__cta {
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .header__mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .header__mobile-toggle:hover {
+    background-color: var(--color-bg-muted);
+  }
+
+  @media (min-width: 768px) {
+    .header__mobile-toggle { display: none; }
+  }
+
+  .header__mobile-menu {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6) var(--space-6) var(--space-8);
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    gap: var(--space-4);
+    animation: slide-down var(--duration-normal) var(--ease-out);
+  }
+
+  .header__mobile-link {
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-line-1);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .header__mobile-link:last-of-type {
+    border-bottom: none;
+  }
+
+  .header__mobile-link:hover {
+    color: var(--color-primary);
+  }
+
+  .header__mobile-cta {
+    margin-top: var(--space-2);
   }
 </style>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C0A87A"/>
+      <stop offset="100%" stop-color="#A88E5E"/>
+    </linearGradient>
+    <linearGradient id="logo-text" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#3F3F46"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon -->
+  <g transform="translate(8, 8)">
+    <rect width="44" height="44" rx="11" fill="url(#logo-bg)"/>
+    <path d="M11 36V16a6 6 0 0 1 6-6h11a6 6 0 0 1 6 6v20" stroke="url(#logo-text)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+    <circle cx="22" cy="22" r="7" stroke="url(#logo-text)" stroke-width="2.5" fill="none" opacity="0.4"/>
+    <ellipse cx="22" cy="28" rx="8" ry="4" fill="url(#logo-text)" opacity="0.2"/>
+  </g>
+  <!-- Logotype -->
+  <text x="64" y="42" font-family="Playfair Display, Georgia, serif" font-size="36" font-weight="500" fill="url(#logo-text)" letter-spacing="-0.02em">Beuny</text>
+  <text x="64" y="54" font-family="Noto Sans SC, system-ui, sans-serif" font-size="11" font-weight="400" fill="#71717A" letter-spacing="0.12em" text-transform="uppercase">官方旗舰店</text>
+</svg>

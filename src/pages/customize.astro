@@ -1,69 +1,1358 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
 ---
 
-<Layout title="定制专属 — Beuny">
-  <main class="min-h-screen bg-slate-50 py-16 px-6">
-    <div class="max-w-3xl mx-auto">
-      <h1 class="text-4xl font-bold mb-2">定制专属服饰</h1>
-      <p class="text-gray-500 mb-10">提交您的身材数据，AI 将生成定制效果图与打板数据。</p>
+<Layout title="定制专属服饰" description="Beuny 定制服务：提交身材数据，AI 生成定制效果图，导出打板、裁剪、缝制数据。14 天交付，版型档案永久保存。" canonical="/customize">
 
-      <form id="customize-form" class="bg-white rounded-2xl shadow-sm p-8 space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label class="block text-sm font-medium mb-2">姓名</label>
-            <input type="text" name="name" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="您的姓名" />
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-2">邮箱</label>
-            <input type="email" name="email" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="your@email.com" />
-          </div>
-        </div>
+  <!-- =========================================
+       CUSTOMIZE PAGE
+       ========================================= -->
+  <section class="customize section--hero" aria-labelledby="customize-title">
+    <div class="container customize__wrapper">
+      <!-- Progress indicator -->
+      <nav class="customize__progress reveal animate-slide-down" aria-label="定制进度" style="margin-bottom: var(--space-10);">
+        <ol class="customize__steps flex items-center" role="list">
+          <li class="customize__step flex items-center" data-step="1">
+            <span class="customize__step-num w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" style="background: var(--color-primary); color: var(--color-white);" aria-current="step">1</span>
+            <span class="customize__step-label text-label ml-3 hidden sm:block">基本信息</span>
+          </li>
+          <li class="customize__step flex items-center flex-1 relative" data-step="2">
+            <div class="customize__step-line flex-1 h-1" style="background: var(--color-line-1);"></div>
+            <span class="customize__step-num w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" style="background: var(--color-bg-muted); color: var(--color-text-muted);" aria-current="step">2</span>
+            <span class="customize__step-label text-label ml-3 hidden sm:block">身材数据</span>
+          </li>
+          <li class="customize__step flex items-center flex-1 relative" data-step="3">
+            <div class="customize__step-line flex-1 h-1" style="background: var(--color-line-1);"></div>
+            <span class="customize__step-num w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" style="background: var(--color-bg-muted); color: var(--color-text-muted);" aria-current="step">3</span>
+            <span class="customize__step-label text-label ml-3 hidden sm:block">风格偏好</span>
+          </li>
+          <li class="customize__step flex items-center" data-step="4">
+            <div class="customize__step-line flex-1 h-1" style="background: var(--color-line-1);"></div>
+            <span class="customize__step-num w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold" style="background: var(--color-bg-muted); color: var(--color-text-muted);" aria-current="step">4</span>
+            <span class="customize__step-label text-label ml-3 hidden sm:block">确认下单</span>
+          </li>
+        </ol>
+      </nav>
 
-        <h3 class="font-semibold text-lg pt-4 border-t">身材数据 (cm)</h3>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {['身高','胸围','腰围','臀围','肩宽','袖长','衣长','裤长'].map(field => (
-            <div>
-              <label class="block text-sm font-medium mb-1">{field}</label>
-              <input type="number" name={field} step="0.1" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="0.0" />
+      <!-- Main content: Form + Preview -->
+      <div class="customize__main" style="display: grid; gap: var(--space-8);">
+        <!-- Form Panel -->
+        <div class="customize__form-panel reveal animate-slide-up">
+          <form id="customize-form" class="customize__form" novalidate>
+            <!-- Step 1: Basic Info -->
+            <fieldset class="customize__step-content" data-step="1" aria-labelledby="step1-title">
+              <legend id="step1-title" class="sr-only">基本信息</legend>
+
+              <header class="customize__step-header mb-8">
+                <h2 class="text-display" style="font-size: var(--text-3xl);">基本信息</h2>
+                <p class="text-body mt-2" style="color: var(--color-text-muted);">帮助我们建立您的专属档案</p>
+              </header>
+
+              <div class="form-grid" style="display: grid; gap: var(--space-6);">
+                <div class="form-group">
+                  <label for="name" class="form-label">姓名 <span class="text-accent" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="张三" required autocomplete="name" aria-required="true" />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" class="form-label">手机号 <span class="text-accent" aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" class="form-input" placeholder="138 0000 0000" required autocomplete="tel" aria-required="true" pattern="^1[3-9]\d{9}$" />
+                  <p class="form-hint">仅用于发货通知与售后联系，严格保密</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="email" class="form-label">邮箱（可选）</label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="zhangsan@example.com" autocomplete="email" />
+                  <p class="form-hint">接收定制进度更新与版型档案电子版</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="address" class="form-label">收货地址 <span class="text-accent" aria-hidden="true">*</span></label>
+                  <textarea id="address" name="address" class="form-textarea" rows="3" placeholder="省 市 区 详细街道门牌号" required aria-required="true"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Measurements -->
+            <fieldset class="customize__step-content hidden" data-step="2" aria-labelledby="step2-title">
+              <legend id="step2-title" class="sr-only">身材数据</legend>
+
+              <header class="customize__step-header mb-8">
+                <h2 class="text-display" style="font-size: var(--text-3xl);">身材数据</h2>
+                <p class="text-body mt-2" style="color: var(--color-text-muted);">请准确测量，误差 < 1cm。我们提供 <a href="#measure-guide" class="text-primary hover:underline">测量指南</a> 与视频教程。</p>
+              </header>
+
+              <div class="measurement-tabs mb-6" role="tablist" aria-label="服装类型选择">
+                <button type="button" class="measurement-tab btn btn--ghost btn--sm" role="tab" aria-selected="true" data-type="top">上装</button>
+                <button type="button" class="measurement-tab btn btn--ghost btn--sm" role="tab" aria-selected="false" data-type="bottom">下装</button>
+                <button type="button" class="measurement-tab btn btn--ghost btn--sm" role="tab" aria-selected="false" data-type="dress">连衣裙/套装</button>
+              </div>
+
+              <!-- Top measurements -->
+              <div class="measurement-panel" data-type="top" role="tabpanel" aria-label="上装尺寸">
+                <div class="form-grid" style="display: grid; gap: var(--space-5);">
+                  <div class="form-group">
+                    <label for="height" class="form-label">身高 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="height" name="height" class="form-input" placeholder="165" required min="140" max="210" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="weight" class="form-label">体重 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="weight" name="weight" class="form-input" placeholder="55" required min="35" max="150" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">kg</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="chest" class="form-label">胸围/胸宽 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="chest" name="chest" class="form-input" placeholder="88" required min="70" max="150" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">腋下一圈最丰满处，自然呼吸状态</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="waist" class="form-label">腰围 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="waist" name="waist" class="form-input" placeholder="72" required min="55" max="130" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">最细处一圈，通常在肚脐上 2-3cm</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shoulder" class="form-label">肩宽 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="shoulder" name="shoulder" class="form-input" placeholder="38" required min="30" max="60" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">两侧肩峰骨间直线距离</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="sleeve" class="form-label">袖长 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="sleeve" name="sleeve" class="form-input" placeholder="58" required min="45" max="80" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">肩峰到手腕骨，手臂自然下垂</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="back_length" class="form-label">后背长</label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="back_length" name="back_length" class="form-input" placeholder="40" min="30" max="60" step="0.5" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">第七颈椎到腰线，可选</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="armhole" class="form-label">袖围/臂围</label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="armhole" name="armhole" class="form-input" placeholder="34" min="25" max="55" step="0.5" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">腋下一圈，手臂自然下垂，可选</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom measurements -->
+              <div class="measurement-panel hidden" data-type="bottom" role="tabpanel" aria-label="下装尺寸">
+                <div class="form-grid" style="display: grid; gap: var(--space-5);">
+                  <div class="form-group">
+                    <label for="height_b" class="form-label">身高 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="height_b" name="height_b" class="form-input" placeholder="165" required min="140" max="210" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="weight_b" class="form-label">体重 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="weight_b" name="weight_b" class="form-input" placeholder="55" required min="35" max="150" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">kg</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="waist_b" class="form-label">腰围 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="waist_b" name="waist_b" class="form-input" placeholder="72" required min="55" max="130" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="hip" class="form-label">臀围 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="hip" name="hip" class="form-input" placeholder="92" required min="75" max="140" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">臀部最丰满处一圈</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="thigh" class="form-label">大腿围</label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="thigh" name="thigh" class="form-input" placeholder="52" min="40" max="80" step="0.5" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">大腿根部一圈，可选</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="outseam" class="form-label">裤长/侧长 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="outseam" name="outseam" class="form-input" placeholder="100" required min="70" max="130" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">腰线到脚踝骨，站立测量</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="inseam" class="form-label">内裤长</label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="inseam" name="inseam" class="form-input" placeholder="75" min="55" max="100" step="0.5" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">大腿内侧根部到脚踝，可选</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dress measurements -->
+              <div class="measurement-panel hidden" data-type="dress" role="tabpanel" aria-label="连衣裙/套装尺寸">
+                <div class="form-grid" style="display: grid; gap: var(--space-5);">
+                  <div class="form-group">
+                    <label for="height_d" class="form-label">身高 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="height_d" name="height_d" class="form-input" placeholder="165" required min="140" max="210" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="weight_d" class="form-label">体重 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="weight_d" name="weight_d" class="form-input" placeholder="55" required min="35" max="150" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">kg</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="chest_d" class="form-label">胸围 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="chest_d" name="chest_d" class="form-input" placeholder="88" required min="70" max="150" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="waist_d" class="form-label">腰围 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="waist_d" name="waist_d" class="form-input" placeholder="72" required min="55" max="130" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="hip_d" class="form-label">臀围 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="hip_d" name="hip_d" class="form-input" placeholder="92" required min="75" max="140" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shoulder_d" class="form-label">肩宽 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="shoulder_d" name="shoulder_d" class="form-input" placeholder="38" required min="30" max="60" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="sleeve_d" class="form-label">袖长</label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="sleeve_d" name="sleeve_d" class="form-input" placeholder="58" min="45" max="80" step="0.5" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="dress_length" class="form-label">裙长/总长 <span class="text-accent">*</span></label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="dress_length" name="dress_length" class="form-input" placeholder="120" required min="80" max="160" step="0.5" aria-required="true" />
+                      <span class="text-body" style="color: var(--color-text-muted);">cm</span>
+                    </div>
+                    <p class="form-hint">肩高点到期望裙摆位置</p>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 3: Style Preferences -->
+            <fieldset class="customize__step-content hidden" data-step="3" aria-labelledby="step3-title">
+              <legend id="step3-title" class="sr-only">风格偏好</legend>
+
+              <header class="customize__step-header mb-8">
+                <h2 class="text-display" style="font-size: var(--text-3xl);">风格偏好</h2>
+                <p class="text-body mt-2" style="color: var(--color-text-muted);">帮助 AI 理解您的审美，生成更贴合的设计方案</p>
+              </header>
+
+              <div class="preference-section mb-10">
+                <h3 class="text-heading mb-6" style="font-size: var(--text-lg);">系列倾向</h3>
+                <div class="preference-cards" style="display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                  <label class="preference-card card relative cursor-pointer" data-value="light">
+                    <input type="radio" name="series" value="light" class="sr-only" />
+                    <div class="preference-card__icon" style="width: 48px; height: 48px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--brand-mist-100), var(--brand-sand-50)); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-3);">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>
+                    </div>
+                    <span class="preference-card__title text-label" style="display: block;">轻服饰</span>
+                    <p class="preference-card__desc text-caption mt-1">轻盈透气，春夏首选</p>
+                    <div class="preference-card__check" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                  </label>
+
+                  <label class="preference-card card relative cursor-pointer" data-value="comfort">
+                    <input type="radio" name="series" value="comfort" class="sr-only" />
+                    <div class="preference-card__icon" style="width: 48px; height: 48px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--brand-sand-50), var(--brand-sand-100)); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-3);">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <span class="preference-card__title text-label" style="display: block;">舒适系列</span>
+                    <p class="preference-card__desc text-caption mt-1">耐穿百搭，四季常备</p>
+                    <div class="preference-card__check" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                  </label>
+
+                  <label class="preference-card card relative cursor-pointer" data-value="luxury">
+                    <input type="radio" name="series" value="luxury" class="sr-only" />
+                    <div class="preference-card__icon" style="width: 48px; height: 48px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--brand-night-800), var(--brand-night-900)); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-3);">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/></svg>
+                    </div>
+                    <span class="preference-card__title text-label" style="display: block; color: var(--color-white);">华美系列</span>
+                    <p class="preference-card__desc text-caption mt-1" style="color: color-mix(in srgb, var(--color-white) 70%, transparent);">大师级做工，传世之作</p>
+                    <div class="preference-card__check" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="preference-section mb-10">
+                <h3 class="text-heading mb-6" style="font-size: var(--text-lg);">色系偏好</h3>
+                <div class="color-options" style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+                  <label class="color-option relative cursor-pointer" data-value="neutral">
+                    <input type="checkbox" name="colors" value="neutral" class="sr-only" />
+                    <span class="color-swatch w-10 h-10 rounded-full border-2" style="background: var(--brand-mist-200); border-color: var(--color-border);"></span>
+                    <span class="color-name text-sm ml-2" style="color: var(--color-text);">中性系</span>
+                  </label>
+                  <label class="color-option relative cursor-pointer" data-value="warm">
+                    <input type="checkbox" name="colors" value="warm" class="sr-only" />
+                    <span class="color-swatch w-10 h-10 rounded-full border-2" style="background: var(--brand-sand-300); border-color: var(--color-border);"></span>
+                    <span class="color-name text-sm ml-2" style="color: var(--color-text);">暖色系</span>
+                  </label>
+                  <label class="color-option relative cursor-pointer" data-value="cool">
+                    <input type="checkbox" name="colors" value="cool" class="sr-only" />
+                    <span class="color-swatch w-10 h-10 rounded-full border-2" style="background: var(--brand-night-300); border-color: var(--color-border);"></span>
+                    <span class="color-name text-sm ml-2" style="color: var(--color-text);">冷色系</span>
+                  </label>
+                  <label class="color-option relative cursor-pointer" data-value="earth">
+                    <input type="checkbox" name="colors" value="earth" class="sr-only" />
+                    <span class="color-swatch w-10 h-10 rounded-full border-2" style="background: var(--brand-sand-600); border-color: var(--color-border);"></span>
+                    <span class="color-name text-sm ml-2" style="color: var(--color-text);">大地色</span>
+                  </label>
+                  <label class="color-option relative cursor-pointer" data-value="pastel">
+                    <input type="checkbox" name="colors" value="pastel" class="sr-only" />
+                    <span class="color-swatch w-10 h-10 rounded-full border-2" style="background: var(--accent-rose-200); border-color: var(--color-border);"></span>
+                    <span class="color-name text-sm ml-2" style="color: var(--color-text);">莫兰迪</span>
+                  </label>
+                  <label class="color-option relative cursor-pointer" data-value="dark">
+                    <input type="checkbox" name="colors" value="dark" class="sr-only" />
+                    <span class="color-swatch w-10 h-10 rounded-full border-2" style="background: var(--brand-night-800); border-color: var(--color-border);"></span>
+                    <span class="color-name text-sm ml-2" style="color: var(--color-text);">深色系</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="preference-section mb-10">
+                <h3 class="text-heading mb-6" style="font-size: var(--text-lg);">穿着场景（多选）</h3>
+                <div class="occasion-options" style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+                  <label class="occasion-chip btn btn--ghost btn--sm relative cursor-pointer">
+                    <input type="checkbox" name="occasions" value="daily" class="sr-only" />
+                    <span>日常通勤</span>
+                  </label>
+                  <label class="occasion-chip btn btn--ghost btn--sm relative cursor-pointer">
+                    <input type="checkbox" name="occasions" value="travel" class="sr-only" />
+                    <span>旅行度假</span>
+                  </label>
+                  <label class="occasion-chip btn btn--ghost btn--sm relative cursor-pointer">
+                    <input type="checkbox" name="occasions" value="formal" class="sr-only" />
+                    <span>正式场合</span>
+                  </label>
+                  <label class="occasion-chip btn btn--ghost btn--sm relative cursor-pointer">
+                    <input type="checkbox" name="occasions" value="home" class="sr-only" />
+                    <span>居家休闲</span>
+                  </label>
+                  <label class="occasion-chip btn btn--ghost btn--sm relative cursor-pointer">
+                    <input type="checkbox" name="occasions" value="sport" class="sr-only" />
+                    <span>运动瑜伽</span>
+                  </label>
+                  <label class="occasion-chip btn btn--ghost btn--sm relative cursor-pointer">
+                    <input type="checkbox" name="occasions" value="wedding" class="sr-only" />
+                    <span>婚礼宴会</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="preference-section">
+                <h3 class="text-heading mb-4" style="font-size: var(--text-lg);">特殊需求（可选）</h3>
+                <div class="form-group">
+                  <label for="special" class="form-label">备注</label>
+                  <textarea id="special" name="special" class="form-textarea" rows="3" placeholder="例如：袖口要松一点、腰部需要预留弹力、避开某些颜色、有旧版型参考照片等..."></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 4: Confirmation -->
+            <fieldset class="customize__step-content hidden" data-step="4" aria-labelledby="step4-title">
+              <legend id="step4-title" class="sr-only">确认下单</legend>
+
+              <header class="customize__step-header mb-8">
+                <h2 class="text-display" style="font-size: var(--text-3xl);">确认订单详情</h2>
+                <p class="text-body mt-2" style="color: var(--color-text-muted);">请核对以下信息，确认无误后提交</p>
+              </header>
+
+              <div class="confirmation-summary card card--elevated" style="padding: var(--space-6);">
+                <dl class="confirmation-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4);">
+                  <div>
+                    <dt class="text-caption">姓名</dt>
+                    <dd id="confirm-name" class="text-body font-medium">—</dd>
+                  </div>
+                  <div>
+                    <dt class="text-caption">手机</dt>
+                    <dd id="confirm-phone" class="text-body font-medium">—</dd>
+                  </div>
+                  <div>
+                    <dt class="text-caption">邮箱</dt>
+                    <dd id="confirm-email" class="text-body font-medium">—</dd>
+                  </div>
+                  <div>
+                    <dt class="text-caption">系列</dt>
+                    <dd id="confirm-series" class="text-body font-medium">—</dd>
+                  </div>
+                  <div>
+                    <dt class="text-caption">色系</dt>
+                    <dd id="confirm-colors" class="text-body font-medium">—</dd>
+                  </div>
+                  <div>
+                    <dt class="text-caption">场景</dt>
+                    <dd id="confirm-occasions" class="text-body font-medium">—</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="confirmation-terms mt-6 space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" name="terms" id="terms" class="mt-1 w-4 h-4 accent-primary" required />
+                  <span class="text-sm" style="color: var(--color-text);">我已阅读并同意 <a href="#terms" class="text-primary hover:underline">《定制服务协议》</a> 与 <a href="#privacy" class="text-primary hover:underline">《隐私政策》</a></span>
+                </label>
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" name="measurement_confirm" id="measurement_confirm" class="mt-1 w-4 h-4 accent-primary" required />
+                  <span class="text-sm" style="color: var(--color-text);">我确认所填身材数据真实准确，误差不超过 1cm（定制产品不支持无理由退换）</span>
+                </label>
+              </div>
+
+              <div class="confirmation-price mt-8 p-6 bg-muted rounded-xl">
+                <div class="flex justify-between items-baseline">
+                  <div>
+                    <p class="text-caption" style="color: var(--color-text-muted);">预估价格区间</p>
+                    <p id="confirm-price" class="text-display font-semibold" style="font-size: var(--text-3xl); color: var(--color-primary);">¥2,800 - ¥8,800</p>
+                    <p class="text-caption mt-1" style="color: var(--color-text-muted);">最终价格以设计方案确认后报价为准</p>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Navigation buttons -->
+            <div class="customize__nav flex justify-between mt-10 pt-8 border-t border-line-1">
+              <Button type="button" id="btn-prev" variant="secondary" class="hidden" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+                上一步
+              </Button>
+              <div class="flex gap-4">
+                <Button type="button" id="btn-next" variant="primary" class="btn--lg">
+                  下一步
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </Button>
+                <Button type="submit" id="btn-submit" variant="accent" class="hidden btn--lg">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  提交订单
+                </Button>
+              </div>
             </div>
-          ))}
+          </form>
         </div>
 
-        <div>
-          <label class="block text-sm font-medium mb-2">选择服饰风格</label>
-          <select name="style" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none">
-            <option value="light">轻服饰系列</option>
-            <option value="comfort">舒适系列</option>
-            <option value="luxury">华美系列</option>
-          </select>
-        </div>
+        <!-- Preview Panel -->
+        <aside class="customize__preview-panel reveal animate-slide-up" style="transition-delay: 200ms;" aria-label="定制预览">
+          <div class="customize__preview card card--elevated" style="position: sticky; top: 100px; height: fit-content;">
+            <div class="customize__preview-header" style="padding: var(--space-5); border-bottom: 1px solid var(--color-line-1);">
+              <h3 class="text-heading" style="font-size: var(--text-lg);">实时预览</h3>
+              <p class="text-caption mt-1" style="color: var(--color-text-muted);">随填写更新，最终以设计师确认稿为准</p>
+            </div>
 
-        <div>
-          <label class="block text-sm font-medium mb-2">特殊要求</label>
-          <textarea name="notes" rows="3" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="颜色偏好、面料要求、其他说明..."></textarea>
-        </div>
+            <div class="customize__preview-content" style="padding: var(--space-6); min-height: 300px;">
+              <div class="preview-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 280px; gap: var(--space-4); color: var(--color-text-subtle); text-align: center;">
+                <div class="preview-silhouette relative" style="width: 180px; height: 240px;" aria-hidden="true">
+                  <svg viewBox="0 0 180 240" fill="none" stroke="var(--color-line-2)" stroke-width="1.5" style="width: 100%; height: 100%;">
+                    <!-- Body silhouette -->
+                    <path d="M90 30 Q70 30 65 50 Q55 70 60 95 Q65 120 75 140 Q80 155 90 165 Q100 155 105 140 Q115 120 120 95 Q125 70 115 50 Q110 30 90 30" stroke-dasharray="8,4" opacity="0.5"/>
+                    <!-- Measurements lines -->
+                    <line x1="60" y1="50" x2="120" y2="50" opacity="0.3"/>
+                    <line x1="65" y1="95" x2="115" y2="95" opacity="0.3"/>
+                    <line x1="75" y1="140" x2="105" y2="140" opacity="0.3"/>
+                  </svg>
+                </div>
+                <div class="preview-info">
+                  <p class="text-body" id="preview-series">请选择系列</p>
+                  <p class="text-caption" id="preview-colors">色系：—</p>
+                  <p class="text-caption" id="preview-occasions">场景：—</p>
+                </div>
+                <div class="preview-measurements" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); width: 100%; max-width: 180px; font-size: var(--text-xs); color: var(--color-text-muted);">
+                  <span>身高：<span id="preview-height">—</span>cm</span>
+                  <span>体重：<span id="preview-weight">—</span>kg</span>
+                  <span>胸围：<span id="preview-chest">—</span>cm</span>
+                  <span>腰围：<span id="preview-waist">—</span>cm</span>
+                  <span>肩宽：<span id="preview-shoulder">—</span>cm</span>
+                  <span>袖长：<span id="preview-sleeve">—</span>cm</span>
+                </div>
+              </div>
+            </div>
 
-        <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-full font-medium transition-all hover:scale-[1.02]">
-          提交定制请求
-        </button>
-      </form>
-
-      <div id="result" class="mt-8 hidden bg-white rounded-2xl shadow-sm p-8">
-        <h3 class="font-semibold text-lg mb-4">提交成功</h3>
-        <p class="text-gray-600">您的定制请求已提交，AI 正在生成效果图与打板数据。请稍候...</p>
+            <div class="customize__preview-footer" style="padding: var(--space-5); border-top: 1px solid var(--color-line-1); background: var(--color-bg-muted); border-radius: 0 0 var(--radius-xl) var(--radius-xl);">
+              <div class="flex items-center justify-between">
+                <span class="text-label" style="color: var(--color-text-muted);">预估工期</span>
+                <span class="text-body font-semibold" style="color: var(--color-primary);" id="preview-timeline">7-15 工作日</span>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-label" style="color: var(--color-text-muted);">版型档案</span>
+                <span class="text-body font-medium badge badge--primary" style="font-size: var(--text-xs);">永久保存</span>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-label" style="color: var(--color-text-muted);">复单优惠</span>
+                <span class="text-body font-medium badge badge--accent" style="font-size: var(--text-xs);">9 折</span>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
-  </main>
+  </section>
 
-  <script>
-    document.getElementById('customize-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target as HTMLFormElement;
-      const data = Object.fromEntries(new FormData(form));
-      console.log('Customization submitted:', data);
-      document.getElementById('result')?.classList.remove('hidden');
-      form.classList.add('opacity-50', 'pointer-events-none');
-    });
-  </script>
+  <!-- Measurement Guide Modal -->
+  <section id="measure-guide" class="measure-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+    <div class="measure-guide__backdrop" tabindex="-1"></div>
+    <div class="measure-guide__panel" role="document">
+      <header class="measure-guide__header">
+        <h2 id="guide-title" class="text-heading" style="font-size: var(--text-xl);">身材测量指南</h2>
+        <button class="measure-guide__close" aria-label="关闭指南" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+      <div class="measure-guide__content">
+        <div class="measure-guide__video" style="aspect-ratio: 16/9; background: var(--color-bg-muted); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-6);">
+          <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--color-text-muted);">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+        <h3 class="text-heading mb-4" style="font-size: var(--text-lg);">关键测量点图解</h3>
+        <div class="measure-guide__diagram" style="display: grid; gap: var(--space-6);">
+          <figure class="measure-guide__item">
+            <figcaption class="text-label mb-2">肩宽</figcaption>
+            <div style="aspect-ratio: 1/1; background: var(--color-bg-muted); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="var(--color-primary)" stroke-width="2"><line x1="20" y1="60" x2="100" y2="60"/><circle cx="20" cy="60" r="4"/><circle cx="100" cy="60" r="4"/></svg>
+            </div>
+            <p class="text-caption mt-2">两侧肩峰骨最高点连线</p>
+          </figure>
+          <figure class="measure-guide__item">
+            <figcaption class="text-label mb-2">胸围</figcaption>
+            <div style="aspect-ratio: 1/1; background: var(--color-bg-muted); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="60" cy="60" r="45"/></svg>
+            </div>
+            <p class="text-caption mt-2">腋下一圈最丰满处，自然呼吸</p>
+          </figure>
+          <figure class="measure-guide__item">
+            <figcaption class="text-label mb-2">腰围</figcaption>
+            <div style="aspect-ratio: 1/1; background: var(--color-bg-muted); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="var(--color-primary)" stroke-width="2"><ellipse cx="60" cy="60" rx="35" ry="25"/></svg>
+            </div>
+            <p class="text-caption mt-2">最细处，通常肚脐上 2-3cm</p>
+          </figure>
+          <figure class="measure-guide__item">
+            <figcaption class="text-label mb-2">臀围</figcaption>
+            <div style="aspect-ratio: 1/1; background: var(--color-bg-muted); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="var(--color-primary)" stroke-width="2"><ellipse cx="60" cy="70" rx="45" ry="35"/></svg>
+            </div>
+            <p class="text-caption mt-2">臀部最丰满处水平一圈</p>
+          </figure>
+        </div>
+        <div class="measure-guide__tips mt-6 p-4 bg-accent-light rounded-lg">
+          <h4 class="text-label mb-2" style="color: var(--color-accent-text);">💡 测量小贴士</h4>
+          <ul class="space-y-1 text-sm" style="color: var(--color-accent-text);">
+            <li>• 请穿贴身内衣测量，软尺贴身但不勒紧</li>
+            <li>• 保持自然站立，呼吸平稳，不要刻意挺胸收腹</li>
+            <li>• 建议找家人/朋友协助，或对着镜子自测</li>
+            <li>• 每个部位测 2 次取平均，误差 < 0.5cm 为佳</li>
+            <li>• 如有旧版型合身衣物，可平铺测量对比参考</li>
+          </ul>
+        </div>
+      </div>
+      <footer class="measure-guide__footer">
+        <Button type="button" class="measure-guide__close-btn btn--full" variant="secondary">我知道了</Button>
+      </footer>
+    </div>
+  </section>
+
 </Layout>
+
+<script is:inline>
+  // =========================================
+  // CUSTOMIZE FORM LOGIC
+  // =========================================
+
+  const form = document.getElementById('customize-form');
+  const stepContents = form.querySelectorAll('.customize__step-content');
+  const progressSteps = document.querySelectorAll('.customize__step');
+  const stepLines = document.querySelectorAll('.customize__step-line');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnSubmit = document.getElementById('btn-submit');
+
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  // Measurement tab switching
+  const measurementTabs = document.querySelectorAll('.measurement-tab');
+  const measurementPanels = document.querySelectorAll('.measurement-panel');
+
+  measurementTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const type = tab.dataset.type;
+
+      measurementTabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('btn--primary');
+        t.classList.add('btn--ghost');
+      });
+      tab.setAttribute('aria-selected', 'true');
+      tab.classList.remove('btn--ghost');
+      tab.classList.add('btn--primary');
+
+      measurementPanels.forEach(panel => {
+        if (panel.dataset.type === type) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Preference card selection
+  const preferenceCards = document.querySelectorAll('.preference-card input[type="radio"]');
+  preferenceCards.forEach(input => {
+    input.addEventListener('change', () => {
+      preferenceCards.forEach(i => i.parentElement.classList.remove('ring-2', 'ring-primary'));
+      input.parentElement.classList.add('ring-2', 'ring-primary');
+      updatePreview();
+    });
+  });
+
+  // Color option selection
+  const colorOptions = document.querySelectorAll('.color-option input[type="checkbox"]');
+  colorOptions.forEach(input => {
+    input.addEventListener('change', () => {
+      const label = input.closest('.color-option');
+      if (input.checked) {
+        label.classList.add('ring-2', 'ring-primary');
+        label.querySelector('.color-swatch').style.borderColor = 'var(--color-primary)';
+      } else {
+        label.classList.remove('ring-2', 'ring-primary');
+        label.querySelector('.color-swatch').style.borderColor = 'var(--color-border)';
+      }
+      updatePreview();
+    });
+  });
+
+  // Occasion chip selection
+  const occasionChips = document.querySelectorAll('.occasion-chip input[type="checkbox"]');
+  occasionChips.forEach(input => {
+    input.addEventListener('change', () => {
+      const label = input.closest('.occasion-chip');
+      if (input.checked) {
+        label.classList.remove('btn--ghost');
+        label.classList.add('btn--primary');
+      } else {
+        label.classList.remove('btn--primary');
+        label.classList.add('btn--ghost');
+      }
+      updatePreview();
+    });
+  });
+
+  // Form input change -> update preview
+  form.querySelectorAll('input, textarea, select').forEach(input => {
+    input.addEventListener('input', updatePreview);
+    input.addEventListener('change', updatePreview);
+  });
+
+  // Update preview panel
+  function updatePreview() {
+    // Series
+    const series = form.querySelector('input[name="series"]:checked');
+    document.getElementById('preview-series').textContent = series ? getSeriesLabel(series.value) : '请选择系列';
+
+    // Colors
+    const colors = Array.from(form.querySelectorAll('input[name="colors"]:checked')).map(c => getColorLabel(c.value));
+    document.getElementById('preview-colors').textContent = '色系：' + (colors.length ? colors.join('、') : '—');
+
+    // Occasions
+    const occasions = Array.from(form.querySelectorAll('input[name="occasions"]:checked')).map(c => getOccasionLabel(c.value));
+    document.getElementById('preview-occasions').textContent = '场景：' + (occasions.length ? occasions.join('、') : '—');
+
+    // Measurements (from active panel)
+    const activePanel = form.querySelector('.measurement-panel:not(.hidden)');
+    if (activePanel) {
+      const fields = ['height', 'weight', 'chest', 'waist', 'shoulder', 'sleeve'];
+      fields.forEach(field => {
+        const input = activePanel.querySelector(`[name="${field}"]`) || activePanel.querySelector(`[name="${field}_b"]`) || activePanel.querySelector(`[name="${field}_d"]`);
+        const previewEl = document.getElementById(`preview-${field}`);
+        if (input && previewEl) {
+          previewEl.textContent = input.value || '—';
+        }
+      });
+    }
+
+    // Timeline estimate based on series
+    const timelineEl = document.getElementById('preview-timeline');
+    if (series) {
+      const timelines = { light: '7-10 工作日', comfort: '10-15 工作日', luxury: '15-25 工作日' };
+      timelineEl.textContent = timelines[series.value] || '7-15 工作日';
+    }
+
+    // Price estimate
+    updatePriceEstimate();
+  }
+
+  function getSeriesLabel(value) {
+    const labels = { light: '轻服饰系列', comfort: '舒适系列', luxury: '华美系列' };
+    return labels[value] || value;
+  }
+
+  function getColorLabel(value) {
+    const labels = { neutral: '中性', warm: '暖色', cool: '冷色', earth: '大地', pastel: '莫兰迪', dark: '深色' };
+    return labels[value] || value;
+  }
+
+  function getOccasionLabel(value) {
+    const labels = { daily: '通勤', travel: '旅行', formal: '正式', home: '居家', sport: '运动', wedding: '婚礼' };
+    return labels[value] || value;
+  }
+
+  function updatePriceEstimate() {
+    const series = form.querySelector('input[name="series"]:checked');
+    const priceEl = document.getElementById('confirm-price');
+    if (series && priceEl) {
+      const prices = { light: '¥1,800 - ¥3,800', comfort: '¥2,800 - ¥5,800', luxury: '¥6,800 - ¥18,800' };
+      priceEl.textContent = prices[series.value] || '¥2,800 - ¥8,800';
+    }
+  }
+
+  // Step navigation
+  function showStep(step) {
+    stepContents.forEach(content => {
+      if (parseInt(content.dataset.step) === step) {
+        content.classList.remove('hidden');
+        content.setAttribute('aria-hidden', 'false');
+      } else {
+        content.classList.add('hidden');
+        content.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Update progress indicator
+    progressSteps.forEach((stepEl, index) => {
+      const stepNum = index + 1;
+      const numEl = stepEl.querySelector('.customize__step-num');
+      const lineEl = stepEl.querySelector('.customize__step-line');
+
+      if (stepNum < step) {
+        // Completed
+        numEl.style.background = 'var(--color-primary)';
+        numEl.style.color = 'var(--color-white)';
+        numEl.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
+        if (lineEl) lineEl.style.background = 'var(--color-primary)';
+      } else if (stepNum === step) {
+        // Current
+        numEl.style.background = 'var(--color-primary)';
+        numEl.style.color = 'var(--color-white)';
+        numEl.textContent = stepNum;
+        if (lineEl) lineEl.style.background = 'var(--color-line-1)';
+      } else {
+        // Future
+        numEl.style.background = 'var(--color-bg-muted)';
+        numEl.style.color = 'var(--color-text-muted)';
+        numEl.textContent = stepNum;
+        if (lineEl) lineEl.style.background = 'var(--color-line-1)';
+      }
+    });
+
+    // Update buttons
+    btnPrev.classList.toggle('hidden', step === 1);
+    btnPrev.disabled = step === 1;
+
+    if (step === totalSteps) {
+      btnNext.classList.add('hidden');
+      btnSubmit.classList.remove('hidden');
+    } else {
+      btnNext.classList.remove('hidden');
+      btnSubmit.classList.add('hidden');
+    }
+
+    // Update confirmation step
+    if (step === 4) {
+      updateConfirmationSummary();
+    }
+
+    currentStep = step;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateConfirmationSummary() {
+    const data = new FormData(form);
+
+    document.getElementById('confirm-name').textContent = data.get('name') || '—';
+    document.getElementById('confirm-phone').textContent = data.get('phone') || '—';
+    document.getElementById('confirm-email').textContent = data.get('email') || '—';
+
+    const series = data.get('series');
+    document.getElementById('confirm-series').textContent = series ? getSeriesLabel(series) : '—';
+
+    const colors = data.getAll('colors');
+    document.getElementById('confirm-colors').textContent = colors.length ? colors.map(getColorLabel).join('、') : '—';
+
+    const occasions = data.getAll('occasions');
+    document.getElementById('confirm-occasions').textContent = occasions.length ? occasions.map(getOccasionLabel).join('、') : '—';
+
+    updatePriceEstimate();
+  }
+
+  // Validate current step
+  function validateStep(step) {
+    const currentContent = form.querySelector(`.customize__step-content[data-step="${step}"]`);
+    if (!currentContent) return true;
+
+    const requiredInputs = currentContent.querySelectorAll('[required]');
+    let valid = true;
+
+    requiredInputs.forEach(input => {
+      if (!input.checkValidity()) {
+        input.reportValidity();
+        input.focus();
+        valid = false;
+      }
+    });
+
+    // Step 3: require series selection
+    if (step === 3) {
+      const seriesSelected = form.querySelector('input[name="series"]:checked');
+      if (!seriesSelected) {
+        alert('请选择一个系列倾向');
+        return false;
+      }
+    }
+
+    // Step 4: require checkboxes
+    if (step === 4) {
+      const terms = form.querySelector('#terms');
+      const measurementConfirm = form.querySelector('#measurement_confirm');
+      if (!terms.checked || !measurementConfirm.checked) {
+        alert('请确认所有协议条款');
+        return false;
+      }
+    }
+
+    return valid;
+  }
+
+  // Navigation handlers
+  btnNext.addEventListener('click', () => {
+    if (validateStep(currentStep)) {
+      showStep(currentStep + 1);
+    }
+  });
+
+  btnPrev.addEventListener('click', () => {
+    if (currentStep > 1) {
+      showStep(currentStep - 1);
+    }
+  });
+
+  // Form submit
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!validateStep(currentStep)) return;
+
+    const submitBtn = btnSubmit;
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <svg class="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+        <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+      </svg>
+      提交中...
+    `;
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    // Show success
+    submitBtn.innerHTML = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      提交成功
+    `;
+    submitBtn.classList.remove('btn--accent');
+    submitBtn.classList.add('btn--primary');
+
+    // Show success toast
+    showToast('订单提交成功！我们的设计师将在 24 小时内联系您确认方案。', 'success');
+
+    // Reset form after delay
+    setTimeout(() => {
+      form.reset();
+      showStep(1);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHTML;
+      submitBtn.classList.remove('btn--primary');
+      submitBtn.classList.add('btn--accent');
+      updatePreview();
+    }, 3000);
+  });
+
+  // Toast notification
+  function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast toast--${type}`;
+    toast.style.cssText = `
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      padding: var(--space-4) var(--space-6);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-xl);
+      z-index: var(--z-tooltip);
+      animation: slide-up var(--duration-normal) var(--ease-out);
+      max-width: 320px;
+    `;
+    toast.innerHTML = `
+      <div class="flex items-start gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" class="mt-0.5 shrink-0">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <p class="text-sm" style="color: var(--color-text);">${message}</p>
+      </div>
+    `;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.animation = 'fade-in var(--duration-fast) var(--ease-in-out) reverse';
+      setTimeout(() => toast.remove(), 200);
+    }, 4000);
+  }
+
+  // Measurement guide modal
+  const guideModal = document.getElementById('measure-guide');
+  const guideTriggers = document.querySelectorAll('[href="#measure-guide"]');
+  const guideCloseBtns = guideModal.querySelectorAll('.measure-guide__close, .measure-guide__close-btn, .measure-guide__backdrop');
+
+  guideTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      guideModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      guideModal.querySelector('.measure-guide__panel').focus();
+    });
+  });
+
+  guideCloseBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      guideModal.hidden = true;
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !guideModal.hidden) {
+      guideModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Initialize
+  showStep(1);
+  updatePreview();
+
+  // Add ring styles for preference cards
+  const style = document.createElement('style');
+  style.textContent = `
+    .preference-card { transition: all var(--duration-fast) var(--ease-out); }
+    .preference-card:hover { border-color: var(--color-border-strong); }
+    .preference-card.ring-2 { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-light); }
+    .preference-card__check { position: absolute; top: var(--space-3); right: var(--space-3); opacity: 0; transform: scale(0.5); transition: all var(--duration-fast) var(--ease-spring); }
+    .preference-card.ring-2 .preference-card__check { opacity: 1; transform: scale(1); }
+    .color-option.ring-2 .color-swatch { border-color: var(--color-primary) !important; box-shadow: 0 0 0 2px var(--color-primary-light); }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 1s linear infinite; }
+  `;
+  document.head.appendChild(style);
+</script>
+
+<style is:global>
+  /* =========================================
+     CUSTOMIZE PAGE
+     ========================================= */
+
+  .customize__wrapper {
+    max-width: 1200px;
+  }
+
+  .customize__progress {
+    overflow-x: auto;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+    scrollbar-width: none;
+  }
+
+  .customize__progress::-webkit-scrollbar { display: none; }
+
+  .customize__steps {
+    min-width: max-content;
+  }
+
+  .customize__step {
+    flex-shrink: 0;
+  }
+
+  .customize__step:not(:last-child) {
+    margin-right: var(--space-4);
+  }
+
+  .customize__step-line {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .customize__step-line { display: block; }
+  }
+
+  .customize__step-num {
+    transition: all var(--duration-normal) var(--ease-out);
+  }
+
+  .customize__main {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    .customize__main {
+      grid-template-columns: 1fr 380px;
+      align-items: start;
+    }
+  }
+
+  .customize__form-panel {
+    min-width: 0;
+  }
+
+  .customize__step-header {
+    border-bottom: 1px solid var(--color-line-1);
+    padding-bottom: var(--space-6);
+  }
+
+  .form-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .form-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .measurement-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .measurement-panel {
+    animation: fade-in var(--duration-normal) var(--ease-out);
+  }
+
+  /* Preference cards */
+  .preference-card {
+    padding: var(--space-5);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .preference-card:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .preference-card__icon {
+    margin: 0 auto var(--space-3);
+  }
+
+  .preference-card__title {
+    color: var(--color-text);
+  }
+
+  .preference-card__desc {
+    line-height: var(--leading-normal);
+  }
+
+  /* Color options */
+  .color-option {
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-elevated);
+    transition: all var(--duration-fast) var(--ease-out);
+    cursor: pointer;
+  }
+
+  .color-option:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .color-swatch {
+    flex-shrink: 0;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  /* Occasion chips */
+  .occasion-chip {
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  /* Confirmation */
+  .confirmation-grid dt {
+    margin-bottom: var(--space-1);
+  }
+
+  .confirmation-grid dd {
+    word-break: break-word;
+  }
+
+  .confirmation-terms label {
+    line-height: var(--leading-relaxed);
+  }
+
+  .confirmation-terms a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Preview panel */
+  .customize__preview {
+    border-radius: var(--radius-xl);
+  }
+
+  .customize__preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .customize__preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .preview-silhouette {
+    flex-shrink: 0;
+  }
+
+  .preview-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .preview-measurements {
+    border-top: 1px solid var(--color-line-1);
+    padding-top: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .customize__preview-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 640px) {
+    .customize__preview-footer {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Measurement Guide Modal */
+  .measure-guide {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+
+  .measure-guide__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(4px);
+    animation: fade-in var(--duration-normal) var(--ease-out);
+  }
+
+  .measure-guide__panel {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-2xl);
+    animation: scale-in var(--duration-normal) var(--ease-spring);
+  }
+
+  .measure-guide__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-line-1);
+    position: sticky;
+    top: 0;
+    background: var(--color-bg-elevated);
+    z-index: 1;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  }
+
+  .measure-guide__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .measure-guide__close:hover {
+    background: var(--color-bg-muted);
+    color: var(--color-text);
+  }
+
+  .measure-guide__content {
+    padding: var(--space-6);
+  }
+
+  .measure-guide__diagram {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 639px) {
+    .measure-guide__diagram { grid-template-columns: 1fr; }
+  }
+
+  .measure-guide__tips {
+    border-radius: var(--radius-lg);
+  }
+
+  .measure-guide__footer {
+    padding: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--color-line-1);
+    background: var(--color-bg-muted);
+    border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+  }
+
+  /* Focus styles */
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-light);
+  }
+
+  .btn:focus-visible,
+  .measurement-tab:focus-visible,
+  .occasion-chip:focus-visible,
+  .preference-card:focus-visible,
+  .color-option:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

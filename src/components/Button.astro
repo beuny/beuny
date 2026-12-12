@@ -1,64 +1,61 @@
 ---
-/**
- * Button Component
- * Usage: <Button variant="primary" size="md" href="/link">Label</Button>
- */
 interface Props {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'brand-outline';
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  children: AstroHtmlString;
   href?: string;
-  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'accent' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  full?: boolean;
   disabled?: boolean;
-  fullWidth?: boolean;
+  type?: 'button' | 'submit' | 'reset';
   class?: string;
-  'data-testid'?: string;
-  children?: any;
 }
 
 const {
+  children,
+  href,
   variant = 'primary',
   size = 'md',
-  href,
-  type = 'button',
+  full = false,
   disabled = false,
-  fullWidth = false,
+  type = 'button',
   class: className = '',
-  'data-testid': testId,
-  children,
-  ...attrs
 } = Astro.props;
 
-const classes = [
-  'btn',
-  `btn-${variant}`,
-  `btn-${size}`,
-  fullWidth && 'btn-block',
-  disabled && 'opacity-50 pointer-events-none',
-  className,
-]
-  .filter(Boolean)
-  .join(' ');
+const baseClasses = 'btn';
+const variantClasses = `btn--${variant}`;
+const sizeClasses = size !== 'md' ? `btn--${size}` : '';
+const fullClass = full ? 'btn--full' : '';
+const disabledAttr = disabled ? 'disabled' : undefined;
 ---
 
 {href ? (
   <a
-    class={classes}
     href={href}
-    data-testid={testId}
-    {...attrs}
+    class={[
+      baseClasses,
+      variantClasses,
+      sizeClasses,
+      fullClass,
+      className,
+    ].filter(Boolean).join(' ')}
+    aria-disabled={disabled}
+    tabindex={disabled ? -1 : undefined}
   >
-    <slot>{children}</slot>
+    {children}
   </a>
 ) : (
   <button
-    class={classes}
     type={type}
-    disabled={disabled}
-    aria-disabled={disabled}
-    data-testid={testId}
-    {...attrs}
+    class={[
+      baseClasses,
+      variantClasses,
+      sizeClasses,
+      fullClass,
+      className,
+    ].filter(Boolean).join(' ')}
+    {disabledAttr}
   >
-    <slot>{children}</slot>
+    {children}
   </button>
 )}
 

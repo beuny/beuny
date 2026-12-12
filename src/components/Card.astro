@@ -1,63 +1,83 @@
 ---
-/**
- * Card Component
- * Usage: <Card variant="default" class="p-6">Content</Card>
- */
 interface Props {
-  variant?: 'default' | 'elevated' | 'interactive' | 'outlined';
-  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+  title: string;
+  description?: string;
+  tag?: string;
+  image?: string;
+  imageAlt?: string;
   href?: string;
   class?: string;
-  'data-testid'?: string;
-  children?: any;
+  children?: AstroHtmlString;
 }
 
 const {
-  variant = 'default',
-  padding = 'md',
+  title,
+  description,
+  tag,
+  image,
+  imageAlt,
   href,
   class: className = '',
-  'data-testid': testId,
   children,
-  ...attrs
 } = Astro.props;
-
-const paddingClasses = {
-  none: '',
-  sm: 'p-4',
-  md: 'p-6',
-  lg: 'p-8',
-  xl: 'p-10',
-};
-
-const variantClasses = {
-  default: 'card',
-  elevated: 'card card-elevated',
-  interactive: 'card card-interactive',
-  outlined: 'card border-2',
-};
-
-const classes = [
-  variantClasses[variant],
-  paddingClasses[padding],
-  href && 'cursor-pointer',
-  className,
-]
-  .filter(Boolean)
-  .join(' ');
-
-const Tag = href ? 'a' : 'div';
 ---
 
-<{Tag}
-  class={classes}
-  href={href}
-  data-testid={testId}
-  {...attrs}
->
-  <slot>{children}</slot>
-</{Tag}>
+<article class={['card', className].filter(Boolean).join(' ')}>
+
+  {image && (
+    <div class="card__media-wrapper">
+      {href ? (
+        <a href={href} class="block" aria-label={imageAlt || title}>
+          <img
+            src={image}
+            alt={imageAlt || title}
+            class="card__media"
+            loading="lazy"
+          />
+        </a>
+      ) : (
+        <img
+          src={image}
+          alt={imageAlt || title}
+          class="card__media"
+          loading="lazy"
+        />
+      )}
+    </div>
+  )}
+
+  <div class="card__content">
+    {tag && <span class="card__tag">{tag}</span>}
+
+    {href ? (
+      <h3 class="card__title">
+        <a href={href} class="hover:text-primary transition-fast">{title}</a>
+      </h3>
+    ) : (
+      <h3 class="card__title">{title}</h3>
+    )}
+
+    {description && <p class="card__desc">{description}</p>}
+
+    {children && <div class="card__extra">{children}</div>}
+  </div>
+
+</article>
 
 <style is:global>
-  /* Card styles are in design-system.css */
+  .card__media-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+  .card__media {
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+  .card:hover .card__media {
+    transform: scale(1.02);
+  }
+  .card__extra {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line-1);
+  }
 </style>
