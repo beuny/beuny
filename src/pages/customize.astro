@@ -934,32 +934,86 @@ import Button from '../components/Button.astro';
       提交中...
     `;
 
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      const formData = new FormData(form);
+      
+      // 确定服装类型
+      const activePanel = form.querySelector('.measurement-panel:not(.hidden)');
+      const garmentType = activePanel?.dataset.type === 'top' ? 'top' 
+        : activePanel?.dataset.type === 'bottom' ? 'bottom' : 'dress';
+      
+      // 构建请求数据
+      const orderData = {
+        // 基本信息
+        name: formData.get('name'),
+        phone: formData.get('phone'),
+        email: formData.get('email') || undefined,
+        address: formData.get('address'),
+        
+        // 身材数据
+        garmentType,
+        height: parseFloat(formData.get(`height${garmentType === 'top' ? '' : garmentType === 'bottom' ? '_b' : '_d'}`)),
+        weight: parseFloat(formData.get(`weight${garmentType === 'top' ? '' : garmentType === 'bottom' ? '_b' : '_d'}`)),
+        chest: garmentType !== 'bottom' ? parseFloat(formData.get(`chest${garmentType === 'dress' ? '_d' : ''}`)) : undefined,
+        waist: parseFloat(formData.get(`waist${garmentType === 'top' ? '' : garmentType === 'bottom' ? '_b' : '_d'}`)),
+        shoulder: garmentType !== 'bottom' ? parseFloat(formData.get(`shoulder${garmentType === 'dress' ? '_d' : ''}`)) : undefined,
+        sleeve: garmentType !== 'bottom' ? parseFloat(formData.get(`sleeve${garmentType === 'dress' ? '_d' : ''}`)) : undefined,
+        backLength: garmentType === 'top' ? parseFloat(formData.get('back_length')) || undefined : undefined,
+        armhole: garmentType === 'top' ? parseFloat(formData.get('armhole')) || undefined : undefined,
+        hip: garmentType !== 'top' ? parseFloat(formData.get(`hip${garmentType === 'dress' ? '_d' : '_b'}`)) : undefined,
+        thigh: garmentType === 'bottom' ? parseFloat(formData.get('thigh')) || undefined : undefined,
+        outseam: garmentType === 'bottom' ? parseFloat(formData.get('outseam')) || undefined : undefined,
+        inseam: garmentType === 'bottom' ? parseFloat(formData.get('inseam')) || undefined : undefined,
+        dressLength: garmentType === 'dress' ? parseFloat(formData.get('dress_length')) : undefined,
+        
+        // 风格偏好
+        series: formData.get('series'),
+        colors: formData.getAll('colors'),
+        occasions: formData.getAll('occasions'),
+        specialRequests: formData.get('special') || undefined,
+      };
 
-    // Show success
-    submitBtn.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
-      提交成功
-    `;
-    submitBtn.classList.remove('btn--accent');
-    submitBtn.classList.add('btn--primary');
+      // 调用 API
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData),
+      });
 
-    // Show success toast
-    showToast('订单提交成功！我们的设计师将在 24 小时内联系您确认方案。', 'success');
+      const result = await response.json();
 
-    // Reset form after delay
-    setTimeout(() => {
-      form.reset();
-      showStep(1);
+      if (!result.success) {
+        throw new Error(result.error || '提交失败');
+      }
+
+      // Show success
+      submitBtn.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        提交成功
+      `;
+      submitBtn.classList.remove('btn--accent');
+      submitBtn.classList.add('btn--primary');
+
+      showToast(`订单提交成功！订单号：${result.data.orderId.slice(0,8)}。设计师将在 24 小时内联系您。`, 'success');
+
+      // Reset form after delay
+      setTimeout(() => {
+        form.reset();
+        showStep(1);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHTML;
+        submitBtn.classList.remove('btn--primary');
+        submitBtn.classList.add('btn--accent');
+        updatePreview();
+      }, 3000);
+    } catch (err) {
+      console.error('Submit error:', err);
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalHTML;
-      submitBtn.classList.remove('btn--primary');
-      submitBtn.classList.add('btn--accent');
-      updatePreview();
-    }, 3000);
+      showToast(err instanceof Error ? err.message : '提交失败，请重试', 'error');
+    }
   });
 
   // Toast notification

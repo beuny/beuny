@@ -1,0 +1,33 @@
+name = "beuny-website"
+compatibility_date = "2026-12-12"
+pages_build_output_dir = "dist"
+
+# R2 Buckets
+[[r2_buckets]]
+binding = "R2_IMAGES"
+bucket_name = "beuny-images"
+preview_bucket_name = "beuny-images-preview"
+
+[[r2_buckets]]
+binding = "R2_MODELS"
+bucket_name = "beuny-3d-models"
+preview_bucket_name = "beuny-3d-models-preview"
+
+[[r2_buckets]]
+binding = "R2_PATTERNS"
+bucket_name = "beuny-patterns"
+preview_bucket_name = "beuny-patterns-preview"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "beuny-db"
+database_id = "99f63ecb-5a7d-4492-8c3c-6141d136c61b"
+
+# Workers Functions (Pages Functions)
+[functions]
+node_compat = true
+
+# Environment variables
+[vars]
+SITE_URL = "https://beuny.online"

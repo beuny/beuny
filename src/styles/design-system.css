@@ -730,6 +730,44 @@ body {
    Print Styles
    ========================================= */
 
+/* =========================================
+   Toast Notifications
+   ========================================= */
+
+.toast {
+  animation: slide-up var(--duration-normal) var(--ease-out) forwards;
+}
+
+.toast--success {
+  border-color: var(--color-primary) !important;
+}
+
+.toast--success::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--color-primary);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.toast--error {
+  border-color: var(--color-accent) !important;
+}
+
+.toast--error::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--color-accent);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
 @media print {
   .no-print { display: none !important; }
   .btn { display: none !important; }
