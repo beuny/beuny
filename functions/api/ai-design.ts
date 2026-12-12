@@ -120,7 +120,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     let aiResponse;
     try {
       aiResponse = await env.AI.run(
-        '@cf/black-forest-labs/flux-3-image-klein',
+        'black-forest-labs/flux-3-image-klein',
         {
           prompt,
           width: body.width || 768,
@@ -188,7 +188,7 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
         let aiResponse;
         try {
           aiResponse = await context.env.AI.run(
-            '@cf/black-forest-labs/flux-3-image-klein',
+            'black-forest-labs/flux-3-image-klein',
             {
               prompt: buildStylePrompt(body),
               width: body.width || 768,
