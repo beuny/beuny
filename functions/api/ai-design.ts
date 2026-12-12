@@ -133,7 +133,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       );
     } catch (aiError) {
       console.error('Workers AI error:', aiError);
-      return errorResponse('AI 服务暂时不可用，请稍后重试', 503);
+      // Return actual error for debugging
+      return errorResponse(`AI error: ${aiError instanceof Error ? aiError.message : String(aiError)}`, 503);
     }
     
     // aiResponse 是 ArrayBuffer (图片二进制)
@@ -202,7 +203,7 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
           );
         } catch (aiError) {
           console.error('Workers AI error:', aiError);
-          return null;
+          return { error: aiError instanceof Error ? aiError.message : String(aiError) };
         }
         const imageBuffer = aiResponse as ArrayBuffer;
         return `data:image/png;base64,${btoa(String.fromCharCode(...new Uint8Array(imageBuffer)))}`;
