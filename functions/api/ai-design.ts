@@ -116,15 +116,19 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     // 构建提示词
     const prompt = buildStylePrompt(body);
     
-    // 调用 Workers AI 文生图 (使用 FLUX 3.1 Image)
+    // 调用 Workers AI 文生图 (使用内置 Stable Diffusion)
     let aiResponse;
     try {
       aiResponse = await env.AI.run(
-        'black-forest-labs/flux-3.1-image',
+        '@cf/stabilityai/stable-diffusion-xl-base-1.0',
         {
           prompt,
-          aspect_ratio: '3:4',  // portrait for fashion
-          resolution: '2k',     // 2048x2048 max
+          negative_prompt: 'blurry, low quality, distorted, bad anatomy, extra limbs, watermark, text, logo, signature, ugly, deformed',
+          width: body.width || 768,
+          height: body.height || 1024,
+          steps: body.steps || 20,
+          guidance: body.guidance || 7.5,
+          seed: body.seed || Math.floor(Math.random() * 1000000),
         }
       );
     } catch (aiError) {
@@ -185,11 +189,15 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
         let aiResponse;
         try {
           aiResponse = await context.env.AI.run(
-            'black-forest-labs/flux-3.1-image',
+            '@cf/stabilityai/stable-diffusion-xl-base-1.0',
             {
               prompt: buildStylePrompt(body),
-              aspect_ratio: '3:4',
-              resolution: '2k',
+              negative_prompt: 'blurry, low quality, distorted, bad anatomy, extra limbs, watermark, text, logo, signature, ugly, deformed',
+              width: body.width || 768,
+              height: body.height || 1024,
+              steps: body.steps || 20,
+              guidance: body.guidance || 7.5,
+              seed,
             }
           );
         } catch (aiError) {
