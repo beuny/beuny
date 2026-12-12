@@ -1,6 +1,5 @@
 ---
 interface Props {
-  children: AstroHtmlString;
   href?: string;
   variant?: 'primary' | 'secondary' | 'accent' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
@@ -11,7 +10,6 @@ interface Props {
 }
 
 const {
-  children,
   href,
   variant = 'primary',
   size = 'md',
@@ -41,7 +39,7 @@ const disabledAttr = disabled ? 'disabled' : undefined;
     aria-disabled={disabled}
     tabindex={disabled ? -1 : undefined}
   >
-    {children}
+    <slot />
   </a>
 ) : (
   <button
@@ -55,7 +53,7 @@ const disabledAttr = disabled ? 'disabled' : undefined;
     ].filter(Boolean).join(' ')}
     {disabledAttr}
   >
-    {children}
+    <slot />
   </button>
 )}
 
