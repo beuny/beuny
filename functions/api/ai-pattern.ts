@@ -206,17 +206,30 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     // 调用 LLM 计算版型
     const prompt = buildPatternPrompt(body);
     
-    const aiResponse = await env.AI.run(
-      '@cf/meta/muse-ember-1.1',
-      {
-        messages: [
-          { role: 'system', content: '你是资深打板师，精通各类服装版型计算。只返回有效 JSON，不添加任何额外文本。' },
-          { role: 'user', content: prompt }
-        ],
-        temperature: 0.1,
-        max_tokens: 2048,
-      }
-    );
+    let aiResponse;
+    try {
+      aiResponse = await env.AI.run(
+        '@cf/meta/muse-ember-1.1',
+        {
+          messages: [
+            { role: 'system', content: '你是资深打板师，精通各类服装版型计算。只返回有效 JSON，不添加任何额外文本。' },
+            { role: 'user', content: prompt }
+          ],
+          temperature: 0.1,
+          max_tokens: 2048,
+        }
+      );
+    } catch (aiError) {
+      console.error('Workers AI error:', aiError);
+      // 回退到基础算法计算
+      const fallbackData = generateFallbackPattern(body);
+      return jsonResponse({
+        success: true,
+        data: fallbackData,
+        fallback: true,
+        error: 'AI unavailable, using fallback algorithm'
+      });
+    }
     
     let patternData;
     try {

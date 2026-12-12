@@ -117,17 +117,23 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const prompt = buildStylePrompt(body);
     
     // 调用 Workers AI 文生图 (使用 FLUX 3 Image Klein)
-    const aiResponse = await env.AI.run(
-      '@cf/black-forest-labs/flux-3-image-klein',
-      {
-        prompt,
-        width: body.width || 768,
-        height: body.height || 1024,
-        steps: body.steps || 20,
-        guidance: body.guidance || 7.5,
-        seed: body.seed || Math.floor(Math.random() * 1000000),
-      }
-    );
+    let aiResponse;
+    try {
+      aiResponse = await env.AI.run(
+        '@cf/black-forest-labs/flux-3-image-klein',
+        {
+          prompt,
+          width: body.width || 768,
+          height: body.height || 1024,
+          steps: body.steps || 20,
+          guidance: body.guidance || 7.5,
+          seed: body.seed || Math.floor(Math.random() * 1000000),
+        }
+      );
+    } catch (aiError) {
+      console.error('Workers AI error:', aiError);
+      return errorResponse('AI 服务暂时不可用，请稍后重试', 503);
+    }
     
     // aiResponse 是 ArrayBuffer (图片二进制)
     const imageBuffer = aiResponse as ArrayBuffer;
@@ -179,21 +185,33 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
     const variants = await Promise.all(
       Array.from({ length: count }, async (_, i) => {
         const seed = body.seed ? body.seed + i : Math.floor(Math.random() * 1000000);
-        const aiResponse = await context.env.AI.run(
-          '@cf/black-forest-labs/flux-3-image-klein',
-          {
-            prompt: buildStylePrompt(body),
-            width: body.width || 768,
-            height: body.height || 1024,
-            steps: body.steps || 20,
-            guidance: body.guidance || 7.5,
-            seed,
-          }
-        );
+        let aiResponse;
+        try {
+          aiResponse = await context.env.AI.run(
+            '@cf/black-forest-labs/flux-3-image-klein',
+            {
+              prompt: buildStylePrompt(body),
+              width: body.width || 768,
+              height: body.height || 1024,
+              steps: body.steps || 20,
+              guidance: body.guidance || 7.5,
+              seed,
+            }
+          );
+        } catch (aiError) {
+          console.error('Workers AI error:', aiError);
+          return null;
+        }
         const imageBuffer = aiResponse as ArrayBuffer;
         return `data:image/png;base64,${btoa(String.fromCharCode(...new Uint8Array(imageBuffer)))}`;
       })
     );
+    
+    // Filter out failed generations
+    const validVariants = variants.filter(v => v !== null);
+    if (validVariants.length === 0) {
+      return errorResponse('AI 服务暂时不可用，请稍后重试', 503);
+    }
     
     return jsonResponse({ success: true, data: { variants } });
   } catch (e) {
