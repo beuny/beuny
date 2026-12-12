@@ -2,6 +2,10 @@ name = "beuny-website"
 compatibility_date = "2026-12-12"
 pages_build_output_dir = "dist"
 
+# AI Binding (Workers AI)
+[ai]
+binding = "AI"
+
 # D1 Database
 [[d1_databases]]
 binding = "DB"
