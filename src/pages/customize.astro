@@ -998,29 +998,43 @@ import Button from '../components/Button.astro';
   // Measurement guide modal
   const guideModal = document.getElementById('measure-guide');
   const guideTriggers = document.querySelectorAll('[href="#measure-guide"]');
-  const guideCloseBtns = guideModal.querySelectorAll('.measure-guide__close, .measure-guide__close-btn, .measure-guide__backdrop');
+  const guidePanel = guideModal.querySelector('.measure-guide__panel');
+  const guideBackdrop = guideModal.querySelector('.measure-guide__backdrop');
+
+  function closeGuide() {
+    guideModal.hidden = true;
+    document.body.style.overflow = '';
+  }
 
   guideTriggers.forEach(trigger => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
       guideModal.hidden = false;
       document.body.style.overflow = 'hidden';
-      guideModal.querySelector('.measure-guide__panel').focus();
+      guidePanel.focus();
     });
   });
 
-  guideCloseBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      guideModal.hidden = true;
-      document.body.style.overflow = '';
+  // Close buttons (X button, "我知道了" button)
+  guideModal.querySelectorAll('.measure-guide__close, .measure-guide__close-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeGuide();
     });
+  });
+
+  // Close on backdrop click
+  guideBackdrop.addEventListener('click', closeGuide);
+
+  // Prevent panel clicks from bubbling to backdrop
+  guidePanel.addEventListener('click', (e) => {
+    e.stopPropagation();
   });
 
   // Close on Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !guideModal.hidden) {
-      guideModal.hidden = true;
-      document.body.style.overflow = '';
+      closeGuide();
     }
   });
 
