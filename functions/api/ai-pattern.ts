@@ -207,7 +207,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const prompt = buildPatternPrompt(body);
     
     const aiResponse = await env.AI.run(
-      '@cf/meta/llama-3-8b-instruct',
+      '@cf/meta/muse-ember-1.1',
       {
         messages: [
           { role: 'system', content: '你是资深打板师，精通各类服装版型计算。只返回有效 JSON，不添加任何额外文本。' },

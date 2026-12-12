@@ -116,12 +116,11 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     // 构建提示词
     const prompt = buildStylePrompt(body);
     
-    // 调用 Workers AI 文生图
+    // 调用 Workers AI 文生图 (使用 FLUX 3 Image Klein)
     const aiResponse = await env.AI.run(
-      '@cf/stabilityai/stable-diffusion-xl-base-1.0',
+      '@cf/black-forest-labs/flux-3-image-klein',
       {
         prompt,
-        negative_prompt: 'blurry, low quality, distorted, bad anatomy, extra limbs, watermark, text, logo, signature, ugly, deformed',
         width: body.width || 768,
         height: body.height || 1024,
         steps: body.steps || 20,
@@ -181,10 +180,9 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
       Array.from({ length: count }, async (_, i) => {
         const seed = body.seed ? body.seed + i : Math.floor(Math.random() * 1000000);
         const aiResponse = await context.env.AI.run(
-          '@cf/stabilityai/stable-diffusion-xl-base-1.0',
+          '@cf/black-forest-labs/flux-3-image-klein',
           {
             prompt: buildStylePrompt(body),
-            negative_prompt: 'blurry, low quality, distorted, bad anatomy, extra limbs, watermark, text, logo, signature, ugly, deformed',
             width: body.width || 768,
             height: body.height || 1024,
             steps: body.steps || 20,
